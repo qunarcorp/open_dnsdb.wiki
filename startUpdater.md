@@ -4,7 +4,7 @@
 
 #### 新增主机组
 
-![image-20190123201810560](/Users/guoliluo/Library/Application%20Support/typora-user-images/image-20190123201810560.png)
+页面导航: 配置管理 --> 主机管理 --> 新增主机组
 
 **说明**
 
