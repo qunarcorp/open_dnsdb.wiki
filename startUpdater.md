@@ -34,6 +34,19 @@ $ flask import-named-conf --group_name Master --file_path /usr/local/etc/named.c
 如果是刚创建的bind服务可以跳过这一步，直接进行下一步。
 
 将要在DNSDB中管理的zone的解析库文件放在一个文件夹中，按下面的命令导入:
+文件名称要和文件内容中**$ORIGIN**定义的zone相同, 比如：
+```bash
+$ head **omitted.cn**
+$ORIGIN **omitted.cn**.
+$TTL 120
+@		IN SOA 0. konglc.omitted.cn. (
+			2019011601 ; serial
+			21600 ; refresh
+			3600 ; retry
+			604800 ; expiry
+			120 ; minimum ttl
+		)
+```
 
 ```bash
 $ flask import-zone-records --zone_dir /usr/local/var/named --zone_group Master --user username
@@ -119,7 +132,7 @@ named_dir = /Users/guoliluo/qunar/var/named/chroot/etc
 zone_dir = /Users/guoliluo/qunar/var/named/chroot/var/named
 ```
 
-**重点关注下 *[bind_default]*中的内容**，根据自己的实际情况更改下。
+**重点关注下** *[bind_default]*中的内容**，根据自己的实际情况更改下。
 
 ### 程序启动
 
