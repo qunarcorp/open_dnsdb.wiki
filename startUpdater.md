@@ -36,17 +36,19 @@ $ flask import-named-conf --group_name Master --file_path /usr/local/etc/named.c
 将要在DNSDB中管理的zone的解析库文件放在一个文件夹中，按下面的命令导入:
 文件名称要和文件内容中**$ORIGIN**定义的zone相同, 比如：
 ```bash 
-$ head omitted.cn
+$ head named.local
+$ORIGIN named.local.
+$TTL    86400
+@       IN      SOA     localhost. root.localhost.  (
+                                      1997022700 ; Serial
+                                      28800      ; Refresh
+                                      14400      ; Retry
+                                      3600000    ; Expire
+                                      86400 )    ; Minimum
+              IN      NS      localhost.
+
+1       IN      PTR     localhost.
 ```
-> $ORIGIN **omitted.cn**.
-> $TTL 120
-> @		IN SOA 0. konglc.omitted.cn. (
-> 			2019011601 ; serial
-> 			21600 ; refresh
-> 			3600 ; retry
-> 			604800 ; expiry
-> 			120 ; minimum ttl
-> 		)
 
 ```bash
 $ flask import-zone-records --zone_dir /usr/local/var/named --zone_group Master --user username
