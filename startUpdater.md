@@ -1,7 +1,5 @@
 ## updater启动
 
-[TOC]
-
 ### 准备
 
 #### 新增主机组
@@ -30,6 +28,70 @@ $ flask import-named-conf --group_name Master --file_path /usr/local/etc/named.c
 # 文件格式
 # 	所有的zone配置放在文件末尾
 ```
+
+named.conf文件解析成两部副: zone配置部分、其他部分
+
+```bash
+  $ vim /usr/local/etc/named.conf
+  1 //
+  2 // Include keys file
+  3 include "/usr/local/etc/rndc.key";
+  4
+  5 // Declares control channels to be used by the rndc utility.
+  6 //
+  7 // It is recommended that 127.0.0.1 be the only address used.
+  8 // This also allows non-privileged users on the local host to manage
+  9 // your name server.
+ 10
+ 11 //
+ 12 // Default controls
+ 13 //
+ 14 controls {
+ 15     inet 127.0.0.1 port 54 allow { any; }
+ 16     keys { "rndc-key"; };
+ 17 };
+ 18
+ 19 options {
+ 20     directory "/usr/local/var/named";
+ 21     /*
+ 22      * If there is a firewall between you and nameservers you want
+ 23      * to talk to, you might need to uncomment the query-source
+ 24      * directive below.  Previous versions of BIND always asked
+ 25      * questions using port 53, but BIND 8.1 uses an unprivileged
+ 26      * port by default.
+ 27      */
+ 28     // query-source address * port 53;
+ 29 };
+ 30 //
+ 31 // a caching only nameserver config
+ 32 //
+ 33 logging {
+ 34         category default {
+ 35                 _default_log;
+ 36         };
+ 37
+ 38         channel _default_log  {
+ 39                 file "/usr/local/var/log/named/named.log";
+ 40                 severity info;
+ 41                 print-time yes;
+ 42         };
+ 43 };
+ 44 zone "localhost" IN {
+ 45     type master;
+ 46     file "localhost.zone";
+ 47     allow-update { none; };
+ 48 };
+ 49 zone "0.0.127.in-addr.arpa" IN {
+ 50     type master;
+ 51     file "named.local";
+ 52     allow-update { none; };
+ 53 };
+```
+
+导入之后**刷新页面**：
+
+* named.conf中前43行的内容可以点击 **配置管理 --> 主机管理 --> Master --> 编辑配置** 查看
+* zone配置可以点击 **配置管理 --> zone管理** 查看
 
 ##### 导入要管理的zone
 
@@ -61,8 +123,11 @@ $ flask import-zone-records --zone_dir /usr/local/var/named --zone_group Master 
 # 文件格式
 # 	zone文件中代表serial_num的一行必须是如下格式：
 #        '3000000026  ; Serial'
+# 文件中非A/CNAME类型的记录通过文件方式管理
 # 文件夹中不要包含反解zone
 ```
+
+导入之后 **刷新页面**, 可以在 **配置管理 --> header编辑** 中查看新导入的zone
 
 ##### 定制zone解析库文件模版
 
