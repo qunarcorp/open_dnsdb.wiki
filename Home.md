@@ -5,4 +5,5 @@
 * [配置管理](./confManage)
 * [普通域名管理](./domainManage)
 * [web前端](./frontEnd)
+* [view域名管理](./viewManage)
 
