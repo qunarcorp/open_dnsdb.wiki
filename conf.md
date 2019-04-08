@@ -24,6 +24,7 @@ connection=sqlite:////usr/local/open_dnsdb/dnsdb.db
 server = mail.server.corp.com
 port = 25
 from_addr = dnsdb@corp.com
+password = xxxxxx
 alert_list = ops@corp.com;opsdev@corp.com
 info_list = ops@corp.com;opsdev@corp.com
 
